@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Alona&Jack Fish Retail | Fresh Fish Daily</title>
+    <meta
+      name="description"
+      content="Shop fresh fish at Alona&Jack Fish Retail. Explore available fish, find our store location, and contact us for fast delivery."
+    />
+    <meta property="og:title" content="Alona&Jack Fish Retail" />
+    <meta
+      property="og:description"
+      content="Fresh fish, fair pricing, and fast delivery. Visit our store or contact us for deliveries."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://placehold.co/1200x630/0b3d5b/ffffff?text=Alona%26Jack+Fish+Retail" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header" id="top">
+      <div class="container nav-wrap">
+        <a href="#top" class="brand" aria-label="Alona and Jack Fish Retail Home">
+          <span class="brand-icon">🐟</span>
+          <span>Alona&Jack Fish Retail</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#products">Products</a>
+          <a href="#why-us">Why Us</a>
+          <a href="#delivery">Delivery</a>
+          <button id="loginBtn" class="btn btn-secondary" type="button">Login</button>
+          <a id="adminNavLink" class="hidden" href="#adminPanel">Manage Products</a>
+          <button id="visitStoreBtn" class="btn btn-primary nav-visit-btn" type="button">
+            Visit Our Store
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <p class="kicker">Fresh catch. Fair pricing. Friendly service.</p>
+            <h1>Premium Fresh Fish for Your Family Table</h1>
+            <p class="lead">
+              Alona&Jack Fish Retail brings market-fresh fish to your kitchen with reliable
+              quality and convenient delivery options.
+            </p>
+            <div class="hero-actions">
+              <button id="visitStoreHeroBtn" class="btn btn-primary" type="button">
+                Visit Our Store
+              </button>
+              <a class="btn btn-secondary" href="#delivery">Contact for Deliveries</a>
+            </div>
+          </div>
+          <div class="hero-card" aria-hidden="true">
+            <img
+              src="sources/Pasil-Fish-Market1-1024x576.webp"
+              alt=""
+              loading="lazy"
+            />
+            <div class="hero-card-content">
+              <strong>Today’s Fresh Picks</strong>
+              <p>Check current stock and reserve your order early.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="products">
+        <div class="container">
+          <div class="section-head">
+            <h2>Featured Fish Products</h2>
+            <p>Browse fresh selections available in our store today.</p>
+          </div>
+          <div id="filtersContainer" class="filters" role="tablist" aria-label="Fish category filters"></div>
+          <div id="productStatus" class="status-text" aria-live="polite"></div>
+          <div id="productsGrid" class="products-grid" aria-live="polite"></div>
+          <div id="productsLoading" class="loading-state hidden" role="status">Loading fish products...</div>
+          <div id="productsError" class="error-state hidden" role="alert">
+            We could not load products right now. Please refresh and try again.
+          </div>
+        </div>
+      </section>
+
+      <section class="section why-us" id="why-us">
+        <div class="container">
+          <div class="section-head">
+            <h2>Why Choose Us</h2>
+            <p>Built on trust, freshness, and consistent quality.</p>
+          </div>
+          <div class="why-grid">
+            <article class="why-card">
+              <h3>Guaranteed Freshness</h3>
+              <p>We source daily from reliable market suppliers for top freshness.</p>
+            </article>
+            <article class="why-card">
+              <h3>Quality Selection</h3>
+              <p>Each fish is inspected to meet our standards before selling.</p>
+            </article>
+            <article class="why-card">
+              <h3>Fair Pricing</h3>
+              <p>Transparent and competitive prices with no hidden charges.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="adminPanel" class="section admin-panel hidden" aria-live="polite">
+        <div class="container">
+          <div class="section-head left">
+            <h2>Admin Product Manager</h2>
+            <p>Logged in as admin. Update product details and inventory images.</p>
+          </div>
+          <div class="admin-toolbar">
+            <p id="adminSessionText" class="meta">Session active</p>
+            <button id="logoutBtn" class="btn btn-secondary" type="button">Logout</button>
+          </div>
+          <form id="addProductForm" class="admin-add-form" novalidate>
+            <h3>Add New Product</h3>
+            <div class="admin-add-grid">
+              <input id="newProductName" name="name" type="text" placeholder="Product Name" required />
+              <input id="newProductPrice" name="price" type="text" placeholder="Price (e.g. PHP 250 / kg)" required />
+              <select id="newProductCategory" name="category" required></select>
+              <select id="newProductStatus" name="status" required>
+                <option value="In Stock">In Stock</option>
+                <option value="Limited">Limited</option>
+                <option value="Out of Stock">Out of Stock</option>
+              </select>
+              <input id="newProductImage" name="image" type="url" placeholder="Image URL" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Add Product</button>
+            <p id="addProductFeedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+          <section class="admin-category-manager">
+            <h3>Manage Categories</h3>
+            <form id="addCategoryForm" class="admin-category-form" novalidate>
+              <input id="newCategoryName" name="categoryName" type="text" placeholder="New category name" required />
+              <button class="btn btn-primary" type="submit">Add Category</button>
+            </form>
+            <p id="categoryFeedback" class="form-feedback" aria-live="polite"></p>
+            <div id="categoryEditor" class="category-editor-grid"></div>
+          </section>
+          <section class="admin-category-manager">
+            <h3>Manage Delivery Contacts</h3>
+            <form id="contactSettingsForm" class="admin-category-form" novalidate>
+              <input id="adminPhoneInput" name="phone" type="text" placeholder="Phone number" required />
+              <input id="adminEmailInput" name="email" type="email" placeholder="Email address" required />
+              <button class="btn btn-primary" type="submit">Save Contact Details</button>
+            </form>
+            <p id="contactSettingsFeedback" class="form-feedback" aria-live="polite"></p>
+          </section>
+          <div id="adminProductEditor" class="admin-editor-grid"></div>
+        </div>
+      </section>
+
+      <section class="section delivery" id="delivery">
+        <div class="container delivery-grid">
+          <div>
+            <div class="section-head left">
+              <h2>Contact Us for Deliveries</h2>
+              <p>Place your order quickly and we will arrange delivery to your area.</p>
+            </div>
+            <div class="contact-actions">
+              <a id="deliveryCallLink" class="btn btn-secondary" href="tel:+639000000000">Call: 09657064832</a>
+              <a id="deliveryWhatsappLink" class="btn btn-secondary" href="https://wa.me/639000000000" target="_blank" rel="noreferrer">
+                Message on WhatsApp
+              </a>
+            </div>
+            <p class="delivery-note">
+              Delivery area: <strong>Within Cebu City Area Only</strong><br />
+              Estimated delivery time: <strong>45-90 minutes</strong> (depending on location and traffic).
+            </p>
+          </div>
+          <form id="contactForm" class="contact-form" novalidate>
+            <h3>Quick Delivery Inquiry</h3>
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" required />
+
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" required pattern="^[0-9+\\s-]{7,15}$" />
+
+            <label for="address">Delivery Address</label>
+            <input id="address" name="address" type="text" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" required placeholder="What fish do you want to order?"></textarea>
+
+            <button class="btn btn-primary" type="submit">Send Request</button>
+            <p id="formFeedback" class="form-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>Alona&Jack Fish Retail</h3>
+          <p>Fresh fish daily for homes and small businesses.</p>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <p id="footerPhoneText">Phone: 09657064832</p>
+          <p id="footerEmailText">Email: alonajackfishretail@gmail.com</p>
+        </div>
+        <div>
+          <h4>Store Address</h4>
+          <p>Pasil Night Market Cebu City, Cebu 6000</p>
+          <p>Open daily: 1:00 AM - 7:00 AM</p>
+        </div>
+      </div>
+    </footer>
+
+    <dialog id="storeModal" class="store-modal" aria-labelledby="storeModalTitle">
+      <div class="modal-head">
+        <h2 id="storeModalTitle">Visit Our Store</h2>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close store details">
+          ✕
+        </button>
+      </div>
+
+      <div id="mapLoading" class="loading-state hidden" role="status">Loading map...</div>
+      <div id="mapError" class="error-state hidden" role="alert">
+        The map failed to load. Please check your map URL in <code>script.js</code>.
+      </div>
+
+      <div class="modal-grid">
+        <section>
+          <h3>Store Location</h3>
+          <div class="map-wrap">
+            <iframe
+              id="storeMapFrame"
+              title="Alona and Jack Fish Retail location map"
+              src=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        <p class="meta"><strong>Address:</strong> Pasil Night Market Cebu City, Cebu 6000</p>
+          <p class="meta"><strong>Hours:</strong> Mon-Sun, 1:00 AM - 7:00 AM</p>
+        </section>
+        <section>
+          <h3>Fish Available in Store</h3>
+          <ul id="availableFishList" class="available-list"></ul>
+          <h3>Contact for Deliveries</h3>
+          <p id="modalPhoneText" class="meta">Phone: 09657064832</p>
+          <p id="modalEmailText" class="meta">Email: alonajackfishretail@gmail.com</p>
+        </section>
+      </div>
+    </dialog>
+
+    <dialog id="loginModal" class="store-modal" aria-labelledby="loginModalTitle">
+      <div class="modal-head">
+        <h2 id="loginModalTitle">Admin Login</h2>
+        <button id="closeLoginModalBtn" class="icon-btn" type="button" aria-label="Close login">
+          ✕
+        </button>
+      </div>
+      <p class="meta">
+        Login to edit fish products, prices, availability, and image links.
+      </p>
+      <form id="loginForm" class="contact-form" novalidate>
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" required />
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required />
+
+        <button class="btn btn-primary" type="submit">Login</button>
+        <p id="loginFeedback" class="form-feedback" aria-live="polite"></p>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
