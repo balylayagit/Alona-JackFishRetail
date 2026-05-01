@@ -1,69 +1,54 @@
 # Alona&Jack Fish Retail Website
 
-Modern, responsive website template for showcasing fish products, store location, and delivery contact details.
+A responsive fish retail web application for showcasing available products, guiding customers to the store location, and managing product/catalog content through an admin interface.
 
-## Included Features
+## What the Application Does
 
-- Hero section and premium visual styling
-- Product cards with category filters
-- Availability badges (`In Stock`, `Limited`, `Out of Stock`)
-- Admin login and product management panel (edit name, price, category, status, image URL)
-- `Visit Our Store` button that opens a modal with:
-  - Embedded map
-  - Store address and hours
-  - Fish currently available list
-  - Delivery contact details
-- Delivery inquiry form with front-end validation
-- Mobile-first layout, semantic HTML, and accessibility considerations
+- Displays fish products with image, price, and stock status.
+- Lets customers filter products by category.
+- Opens a “Visit Our Store” modal with:
+  - map location
+  - store details
+  - current fish availability
+  - delivery contact information
+- Provides a Quick Delivery Inquiry form for customer requests.
 
-## How to Customize
+## Admin Capabilities
 
-### Admin login (for editing products)
+When logged in as admin, the app switches to admin-focused management mode and allows:
 
-Use the `Login` button on the website nav.
+- Product management
+  - add product
+  - edit product details
+  - delete product
+- Category management
+  - add category
+  - edit category name
+  - delete category (with safety checks)
+- Delivery contact management
+  - update phone number
+  - update email address used across delivery/contact sections
 
-- Username: `admin`
-- Password: `fish123`
+## Core User Experience
 
-Note: this is a front-end demo login for local/static usage and is not secure for production.
+- Mobile-first responsive layout
+- Clean visual design with readable content sections
+- Simple action flow for browsing products and contacting the store
+- Confirmation prompts for important admin actions (save, add, delete)
+- Instant UI updates after admin changes
 
-### 1) Update store map location
+## Data Behavior
 
-Open `script.js` and replace:
+- Product, category, contact, and admin session changes are stored in browser local storage.
+- Changes persist across refreshes on the same browser/device.
 
-`STORE_MAP_EMBED_URL`
+## Application Sections
 
-with your actual Google Maps embed URL.
-
-### 2) Update fish inventory and prices
-
-In `script.js`, edit the arrays:
-
-- `fishProducts` for product cards
-- `storeFishAvailability` for in-store list inside the modal
-
-### 3) Update contact info
-
-Replace phone, email, and address placeholders in:
-
-- `index.html` footer and delivery section
-- `index.html` store modal details
-- WhatsApp link and phone link in `index.html`
-
-### 4) Update delivery zones and times
-
-In `index.html`, edit the delivery note text under the delivery section:
-
-`Delivery area` and `Estimated delivery time`.
-
-### 5) Replace images
-
-In `script.js`, update each product `image` URL to your own image links.
-You can also replace the hero image in `index.html`.
-
-## Run Locally
-
-This is a static website.
-
-- Open `index.html` directly in your browser, or
-- Use a simple local server (recommended) for best behavior with embeds.
+- Hero / Today’s Fresh Picks
+- Featured Fish Products
+- Visit Our Store Modal
+- Contact Us for Deliveries
+- Quick Delivery Inquiry
+- Admin Product Manager
+- Admin Category Manager
+- Admin Delivery Contact Manager
